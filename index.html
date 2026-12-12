@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач</title>
+  <link rel="icon" href="plane.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Список задач</h1>
+      <svg class="trail" viewBox="0 0 180 90" fill="none" aria-hidden="true">
+        <path d="M4 64c47 8 83-49 56-42s3 98 114 9" stroke="#7298f3" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round"/>
+      </svg>
+      <img src="plane.svg" alt="" width="94" height="94">
+    </header>
+
+    <div class="sheet">
+      <form>
+        <label class="visually-hidden" for="task">Новая задача</label>
+        <input id="task" name="task" type="text" autocomplete="off"
+               placeholder="Что нужно сделать?" aria-describedby="error">
+        <button class="add" type="submit" aria-label="Добавить">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M12 5v14"/>
+          </svg>
+          <span>Добавить</span>
+        </button>
+      </form>
+      <p id="error" role="alert"></p>
+      <p id="warning" role="status"></p>
+      <noscript>Для работы со списком включите JavaScript в браузере.</noscript>
+
+      <div id="empty" hidden>
+        <svg viewBox="0 0 120 96" width="112" height="90" aria-hidden="true" fill="none">
+          <g stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="31" y="14" width="53" height="67" rx="7" transform="rotate(-12 57 48)" fill="#d4e3ff" stroke="#8daefb"/>
+            <g transform="rotate(8 64 50)" stroke="#3868e8">
+              <rect x="39" y="14" width="53" height="68" rx="7" fill="#f6f9ff"/>
+              <path d="M51 10v9m14-9v9m14-9v9M50 35l3 3 6-7m-9 18 3 3 6-7"/>
+              <path d="M67 35h14M67 49h14M67 63h14M51 63h5" stroke="#9bb9fa"/>
+            </g>
+            <path d="M12 58h12m-6-6v12m79-56v10m-5-5h10" stroke="#7ca4fb"/>
+          </g>
+        </svg>
+        <h2>Пока нет задач</h2>
+        <p>Добавьте первую задачу в поле выше</p>
+      </div>
+
+      <ul aria-label="Задачи"></ul>
+      <div id="progress" hidden>
+        <span id="count"></span>
+        <div class="track"><div id="bar"></div></div>
+      </div>
+      <div class="visually-hidden" role="status" id="announcer"></div>
+    </div>
+  </main>
+
+  <template id="row">
+    <li>
+      <label>
+        <input type="checkbox">
+        <span dir="auto"></span>
+      </label>
+      <button type="button" title="Удалить задачу">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5.5 6l1 13a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"/>
+        </svg>
+      </button>
+    </li>
+  </template>
+</body>
+</html>
